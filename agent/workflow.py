@@ -25,11 +25,9 @@ agent = create_agent(
     checkpointer=checkpointer
 )
 
-config = {'configurable':{'thread_id':"test-1"}}
 
-while True:
-    text = input('enter:--')
-    if text.lower() in ('exit','quit'):
-        break
-    result = agent.invoke({'messages':[{'role':'user','content':text}]},config=config)
-    print("Agent:",result['messages'][-1].content)
+def ask_agent(text,thread_id):
+    config = {'configurable':{'thread_id':thread_id}}
+    result = agent.invoke({"messages": [{"role": "user", "content": text}]}, config)
+    return result["messages"][-1].content
+
