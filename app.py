@@ -45,5 +45,11 @@ if prompt:
 with st.sidebar:
     st.divider()
     st.subheader("Your reminder and notes")
-    for item in get_items():
-        st.write(f"-> {item['kind']} :- {item['content']}")
+    
+    items = get_items()
+
+    if not items:
+        st.info("Nothing saved yet.")
+    else:
+        for item in items:
+            st.write(f"-> {item['kind']} :- {item['content']}")
