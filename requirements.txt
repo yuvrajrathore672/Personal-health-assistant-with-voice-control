@@ -1,0 +1,12 @@
+streamlit
+python-dotenv
+
+langchain
+langgraph
+langchain-groq
+
+langgraph-checkpoint-postgres
+psycopg[binary,pool]
+
+sqlalchemy
+groq
