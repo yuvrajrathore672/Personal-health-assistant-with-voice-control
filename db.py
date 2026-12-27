@@ -1,6 +1,6 @@
 from dotenv import load_dotenv
 load_dotenv()
-import psycopg
+from psycopg_pool import ConnectionPool
 import os
 
 db_url = os.getenv('DATABASE_URL')
@@ -8,6 +8,7 @@ db_url = os.getenv('DATABASE_URL')
 def connect_db():
     if not db_url:
         raise RuntimeError("Database url not found")
-    return psycopg.connect(db_url)
+    return ConnectionPool(conninfo=db_url, min_size=1,max_size=5)
+
 
 
