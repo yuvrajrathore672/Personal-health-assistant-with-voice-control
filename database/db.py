@@ -9,8 +9,14 @@ db_url = os.getenv('DATABASE_URL')
 def connect_db():
     if not db_url:
         raise RuntimeError("Database url not found")
-    return ConnectionPool(conninfo=db_url, min_size=1,max_size=5,kwargs={"autocommit": True, "row_factory": dict_row})
-
+    return ConnectionPool(
+        conninfo=db_url,
+        min_size=1,
+        max_size=5,
+        max_idle=240,
+        check=ConnectionPool.check_connection,  
+        kwargs={"autocommit": True, "row_factory": dict_row, "prepare_threshold": None},
+    )
 
 pool = connect_db() 
 
